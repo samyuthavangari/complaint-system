@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Raise Complaint | ComplaintHub</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f9ff;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 500;
+    }
+    .navbar a.active {
+      color: #2563eb;
+    }
+
+    /* Step Progress */
+    .progress-bar {
+      height: 6px;
+      border-radius: 10px;
+      background: #e5e7eb;
+      overflow: hidden;
+      margin: 20px 0 30px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 33%;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      transition: 0.3s;
+    }
+
+    /* Domain Cards */
+    .domain-card {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      height: 180px;
+    }
+    .domain-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+    .domain-card.active {
+      border: 2px solid #2563eb;
+      background: #eef4ff;
+    }
+    .domain-icon {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    /* Form */
+    .form-control {
+      border-radius: 12px;
+      height: 44px;
+    }
+    textarea.form-control {
+      height: auto;
+    }
+
+    /* Priority */
+    .priority {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .priority.active {
+      border: 2px solid #2563eb;
+      background: #eef4ff;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg px-4 py-3">
+  <div class="d-flex align-items-center gap-2">
+    <!-- C Icon -->
+    <div
+      class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+      style="width:32px; height:32px; font-weight:600;"
+    >
+      C
+    </div>
+
+    <!-- Brand Name -->
+    <span class="fw-semibold fs-5">ComplaintHub</span>
+  </div>
+
+  <div class="ms-auto d-flex gap-4 align-items-center">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="complaint.html">Raise Complaint</a>
+    <a href="my-complaints.html">My Complaints</a>
+    <a href="profile.html">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+
+<div class="container mt-4">
+
+  <a href="dashboard.html" class="text-muted text-decoration-none mb-2 d-inline-block">
+    ← Back
+  </a>
+
+  <h3 class="fw-bold">Raise a New Complaint</h3>
+  <p class="text-muted">Fill in the details below to submit your complaint</p>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div id="progress" class="progress-fill"></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div id="step1">
+    <h5 class="fw-semibold mb-3">Step 1: Select Complaint Category</h5>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="domain-card" onclick="selectCategory('Education', this)">
+          <div class="domain-icon">🎓</div>
+          <h6>Education</h6>
+          <small class="text-muted">Academic & campus issues</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="domain-card" onclick="selectCategory('Public Services', this)">
+          <div class="domain-icon">🏛️</div>
+          <h6>Public Services</h6>
+          <small class="text-muted">Civic facilities</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="domain-card" onclick="selectCategory('Political', this)">
+          <div class="domain-icon">⚖️</div>
+          <h6>Political</h6>
+          <small class="text-muted">Governance concerns</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="domain-card" onclick="selectCategory('Infrastructure', this)">
+          <div class="domain-icon">🏗️</div>
+          <h6>Infrastructure</h6>
+          <small class="text-muted">Roads, water, power</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="domain-card" onclick="selectCategory('Corporate', this)">
+          <div class="domain-icon">🏢</div>
+          <h6>Corporate</h6>
+          <small class="text-muted">Workplace issues</small>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-end mt-4">
+      <button class="btn btn-primary" onclick="goStep2()">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden">
+    <h5 class="fw-semibold mb-3">Step 2: Complaint Details</h5>
+
+    <label class="form-label">Complaint Title</label>
+    <input id="title" class="form-control mb-3">
+
+    <label class="form-label">Detailed Description</label>
+    <textarea id="description" class="form-control mb-3" rows="4"></textarea>
+
+    <label class="form-label">Priority</label>
+    <div class="row g-3 mb-4">
+      <div class="col"><div class="priority" onclick="setPriority('Low',this)">Low</div></div>
+      <div class="col"><div class="priority" onclick="setPriority('Medium',this)">Medium</div></div>
+      <div class="col"><div class="priority" onclick="setPriority('High',this)">High</div></div>
+      <div class="col"><div class="priority" onclick="setPriority('Urgent',this)">Urgent</div></div>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <button class="btn btn-outline-secondary" onclick="goStep1()">← Back</button>
+      <button class="btn btn-primary" onclick="goStep3()">Review →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" class="hidden">
+    <h5 class="fw-semibold mb-3">Step 3: Review & Submit</h5>
+
+    <div class="card p-4 mb-4">
+      <p><strong>Category:</strong> <span id="rCategory"></span></p>
+      <p><strong>Title:</strong> <span id="rTitle"></span></p>
+      <p><strong>Priority:</strong> <span id="rPriority"></span></p>
+      <p><strong>Description:</strong><br><span id="rDesc"></span></p>
+    </div>
+
+    <div class="d-flex justify-content-between">
+      <button class="btn btn-outline-secondary" onclick="goStep2()">← Edit</button>
+      <button class="btn btn-primary" onclick="submitComplaint()">
+        <i class="bi bi-send"></i> Submit Complaint
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+if (!localStorage.getItem("userId")) location.href = "index.html";
+
+let category = "", priority = "";
+
+function logout() {
+  localStorage.clear();
+  location.href = "index.html";
+}
+
+function selectCategory(c, el) {
+  category = c;
+  document.querySelectorAll('.domain-card').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function goStep2() {
+  if (!category) return alert("Select a category");
+  step1.classList.add("hidden");
+  step2.classList.remove("hidden");
+  progress.style.width = "66%";
+}
+
+function goStep3() {
+  if (!title.value || !description.value || !priority)
+    return alert("Fill all fields");
+
+  rCategory.innerText = category;
+  rTitle.innerText = title.value;
+  rPriority.innerText = priority;
+  rDesc.innerText = description.value;
+
+  step2.classList.add("hidden");
+  step3.classList.remove("hidden");
+  progress.style.width = "100%";
+}
+
+function goStep1() {
+  step2.classList.add("hidden");
+  step1.classList.remove("hidden");
+  progress.style.width = "33%";
+}
+
+function setPriority(p, el) {
+  priority = p;
+  document.querySelectorAll('.priority').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function submitComplaint() {
+  fetch("http://localhost:3000/api/complaints/add", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: localStorage.getItem("userId"),
+      category,
+      description: `${title.value} - ${description.value} (${priority})`
+    })
+  }).then(() => {
+    location.href = "my-complaints.html";
+  });
+}
+</script>
+
+</body>
+</html>

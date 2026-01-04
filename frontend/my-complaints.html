@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Complaints | ComplaintHub</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f9ff;
+      color: #0f172a;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    .navbar a:hover {
+      color: #2563eb;
+    }
+
+    h2 { font-weight: 700; }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .main-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+      padding: 18px;
+    }
+
+    .search-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 6px 10px;
+      width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+
+    table th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .status {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .Pending { color: #f59e0b; }
+    .Resolved { color: #10b981; }
+    .InProgress { color: #3b82f6; }
+
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #64748b;
+    }
+
+    .empty i {
+      font-size: 48px;
+      color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border: none;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar px-4 py-3">
+  <div class="d-flex align-items-center gap-2">
+    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+         style="width:32px;height:32px;font-weight:600;">C</div>
+    <span class="fw-semibold fs-5">ComplaintHub</span>
+  </div>
+
+  <div class="ms-auto d-flex gap-4 align-items-center">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="complaint.html">Raise Complaint</a>
+    <a href="my-complaints.html">My Complaints</a>
+    <a href="profile.html">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>My Complaints</h2>
+      <p class="text-muted mb-0">Track and manage your submitted complaints</p>
+    </div>
+    <a href="complaint.html" class="btn btn-primary">
+      <i class="bi bi-plus"></i> Raise New Complaint
+    </a>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="main-card mb-3">
+    <div class="d-flex flex-wrap justify-content-between gap-3">
+      <div class="d-flex gap-3">
+        <div>
+          <small class="text-muted">Filter by Domain</small>
+          <select class="form-select" id="domainFilter">
+            <option value="">All Domains</option>
+            <option>Academics</option>
+            <option>Hostel</option>
+            <option>Infrastructure</option>
+            <option>Examination</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div>
+          <small class="text-muted">Sort</small>
+          <select class="form-select" id="sortFilter">
+            <option value="new">Newest First</option>
+            <option value="old">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search text-muted"></i>
+        <input type="text" id="searchInput" placeholder="Search complaints...">
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="main-card">
+    <div class="table-responsive d-none" id="tableWrapper">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="complaintsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="empty" id="emptyState">
+      <i class="bi bi-file-earmark-text"></i>
+      <h6 class="mt-3">No complaints found</h6>
+      <p>You haven't raised any complaints yet</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const userId = localStorage.getItem("userId");
+let allComplaints = [];
+
+if (!userId) {
+  window.location.href = "index.html";
+}
+
+fetch(`http://localhost:3000/api/complaints/user/${userId}`)
+  .then(res => res.json())
+  .then(data => {
+    allComplaints = data;
+    applyFilters();
+  });
+
+function applyFilters() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const domain = document.getElementById("domainFilter").value;
+  const sort = document.getElementById("sortFilter").value;
+
+  let filtered = allComplaints.filter(c =>
+    (domain === "" || c.category === domain) &&
+    (c.description.toLowerCase().includes(search) ||
+     c.category.toLowerCase().includes(search) ||
+     (c.status || "").toLowerCase().includes(search))
+  );
+
+  filtered.sort((a, b) =>
+    sort === "new"
+      ? new Date(b.created_at) - new Date(a.created_at)
+      : new Date(a.created_at) - new Date(b.created_at)
+  );
+
+  renderComplaints(filtered);
+}
+
+function renderComplaints(list) {
+  const tableWrapper = document.getElementById("tableWrapper");
+  const tableBody = document.getElementById("complaintsTable");
+  const emptyState = document.getElementById("emptyState");
+
+  if (list.length === 0) {
+    emptyState.style.display = "block";
+    tableWrapper.classList.add("d-none");
+    return;
+  }
+
+  emptyState.style.display = "none";
+  tableWrapper.classList.remove("d-none");
+  tableBody.innerHTML = "";
+
+  list.forEach(c => {
+    const status = c.status || "Pending";
+    const cls = status.replace(" ", "");
+
+    tableBody.innerHTML += `
+      <tr>
+        <td>#${c.id}</td>
+        <td>${c.category}</td>
+        <td>${c.description}</td>
+        <td class="status ${cls}">${status}</td>
+        <td>${new Date(c.created_at).toLocaleDateString()}</td>
+      </tr>
+    `;
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", applyFilters);
+document.getElementById("domainFilter").addEventListener("change", applyFilters);
+document.getElementById("sortFilter").addEventListener("change", applyFilters);
+
+function logout() {
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | ComplaintHub</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f6f9ff;
+      color: #0f172a;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .navbar a:hover {
+      color: #2563eb;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 90px 20px;
+      background: linear-gradient(135deg, #eef4ff, #f8fbff);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-weight: 700;
+      font-size: 2.6rem;
+    }
+
+    .hero h1 span {
+      color: #2563eb;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 15px auto 30px;
+      color: #475569;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+    }
+
+    .btn-outline-primary {
+      border-radius: 10px;
+      padding: 10px 22px;
+    }
+
+    /* Cards */
+  .info-card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid #e5e7eb;
+
+  /* 🔑 KEY FIX */
+  height: 170px;                    /* equal height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;          /* vertical center */
+  align-items: center;              /* horizontal center */
+  text-align: center;
+
+  transition: all 0.2s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+
+    .info-icon {
+      font-size: 1.8rem;
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      padding: 70px 20px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .cta p {
+      opacity: 0.9;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg px-4 py-3">
+  <div class="d-flex align-items-center gap-2">
+    <!-- C Icon -->
+    <div
+      class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+      style="width:32px; height:32px; font-weight:600;"
+    >
+      C
+    </div>
+
+    <!-- Brand Name -->
+    <span class="fw-semibold fs-5">ComplaintHub</span>
+  </div>
+
+  <div class="ms-auto d-flex gap-4 align-items-center">
+    <a href="complaint.html">Raise Complaint</a>
+    <a href="my-complaints.html">My Complaints</a>
+    <a href="profile.html">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <h1>Your Voice Matters.<br><span>We Listen & Act.</span></h1>
+  <p>
+    A streamlined platform to raise, track, and resolve complaints across
+    education, infrastructure, public services, and more.
+  </p>
+
+  <div class="d-flex justify-content-center gap-3">
+    <a href="complaint.html" class="btn btn-primary">Raise a Complaint</a>
+    <a href="my-complaints.html" class="btn btn-outline-primary">View My Complaints</a>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="container mt-5">
+  <h5 class="text-center mb-2">Complaint Categories</h5>
+  <p class="text-center text-muted mb-4">
+    Choose the appropriate domain to ensure your complaint reaches the right authority.
+  </p>
+
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-2">
+      <div class="info-card text-center">
+        <i class="bi bi-mortarboard info-icon"></i>
+        <h6>Education</h6>
+        <p class="text-muted small">Academic & campus issues</p>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="info-card text-center">
+        <i class="bi bi-building info-icon"></i>
+        <h6>Public Services</h6>
+        <p class="text-muted small">Civic facilities</p>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="info-card text-center">
+        <i class="bi bi-bank info-icon"></i>
+        <h6>Political</h6>
+        <p class="text-muted small">Governance concerns</p>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="info-card text-center">
+        <i class="bi bi-tools info-icon"></i>
+        <h6>Infrastructure</h6>
+        <p class="text-muted small">Roads, water, power</p>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="info-card text-center">
+        <i class="bi bi-briefcase info-icon"></i>
+        <h6>Corporate</h6>
+        <p class="text-muted small">Workplace issues</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE -->
+<div class="container mt-5">
+  <h5 class="text-center mb-2">Why Choose ComplaintHub?</h5>
+  <p class="text-center text-muted mb-4">
+    We make complaint management simple, transparent, and effective.
+  </p>
+
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="info-card text-center">
+        <i class="bi bi-lightning-charge info-icon"></i>
+        <h6>Quick Resolution</h6>
+        <p class="text-muted small">Track complaints in real-time</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="info-card text-center">
+        <i class="bi bi-shield-check info-icon"></i>
+        <h6>Secure & Private</h6>
+        <p class="text-muted small">Your data is protected</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="info-card text-center">
+        <i class="bi bi-diagram-3 info-icon"></i>
+        <h6>Expert Assignment</h6>
+        <p class="text-muted small">Right authority, right issue</p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="info-card text-center">
+        <i class="bi bi-check-circle info-icon"></i>
+        <h6>Status Updates</h6>
+        <p class="text-muted small">Stay informed at every step</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta">
+  <h4>Ready to Make Your Voice Heard?</h4>
+  <p>Join users who successfully resolved issues through ComplaintHub.</p>
+</section>
+
+<footer>
+  © 2025 ComplaintHub. All rights reserved.
+</footer>
+
+<!-- AUTH CHECK -->
+<script>
+if (!localStorage.getItem("userId")) {
+  window.location.href = "index.html";
+}
+
+function logout() {
+  localStorage.clear();
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
